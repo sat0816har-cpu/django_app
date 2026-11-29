@@ -1573,7 +1573,9 @@ def guide(request):
 def partnership(request):
     return render(request, "articles/partnership.html")
 
-
+# 運営者について
+def operator(request):
+    return render(request, "articles/operator.html")
 
 
 def my_articles(request):
