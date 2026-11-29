@@ -1,92 +1,166 @@
 {% extends "base.html" %}
 
+{% block title %}運営者について｜すきつな{% endblock %}
+
+{% block meta_description %}すきつなの運営者についてご紹介します。サイトの運営方針や運営者情報をご案内します。{% endblock %}
+
 {% block content %}
 
-<div class="container my-4">
+<style>
+    .operator-page {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+        box-sizing: border-box;
+    }
 
-    <h1 class="mb-4">運営者について</h1>
+    .operator-page .info-title {
+        margin-bottom: 28px;
+        text-align: center;
+    }
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
+    .operator-page .info-title .en {
+        display: block;
+        margin-bottom: 6px;
+        color: #777;
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
 
-            <h2 class="h4 mb-3">運営者情報</h2>
+    .operator-page .info-title h1 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.5;
+    }
 
-            <p><strong>サイト名：</strong>すきつな</p>
+    .operator-intro {
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #fff;
+        font-size: 15px;
+        line-height: 1.9;
+    }
 
-            <p><strong>運営者：</strong>SatoruH（Kindle本著者）</p>
+    .operator-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
 
-            <p><strong>運営形態：</strong>個人運営</p>
+    .operator-card {
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #fff;
+        box-sizing: border-box;
+    }
 
-            <p>
-                <strong>サイトURL：</strong>
-                <a href="https://sukitsuna.com">
-                    https://sukitsuna.com
-                </a>
-            </p>
+    .operator-card h2 {
+        margin: 0 0 12px;
+        font-size: 17px;
+        line-height: 1.6;
+    }
 
-        </div>
+    .operator-card p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .operator-card a {
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+        .operator-page {
+            padding: 16px 12px 30px;
+        }
+
+        .operator-page .info-title h1 {
+            font-size: 23px;
+        }
+
+        .operator-intro {
+            padding: 18px;
+        }
+
+        .operator-card-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .operator-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="operator-page">
+
+    <div class="info-title">
+        <span class="en">About the Operator</span>
+        <h1>運営者について</h1>
     </div>
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
-
-            <h2 class="h4 mb-3">すきつなについて</h2>
-
-            <p>
-                すきつなは、「好きでつながる。世界が広がる。」をコンセプトに、
-                好きなことや趣味を通じて人と人がつながり、
-                新しい発見や交流が生まれることを目指して運営しているWebサイトです。
-            </p>
-
-            <p>
-                音楽、映画、本、写真、旅行、料理など、
-                さまざまな好きなことを投稿し、
-                自分の興味や趣味を共有できる場所を提供しています。
-            </p>
-
-            <p>
-                誰かの投稿が新しい興味につながったり、
-                共通の好きなことを通じて人とのつながりが生まれたり。
-                そんなきっかけを作れる場所になればと考えています。
-            </p>
-
-        </div>
+    <div class="operator-intro">
+        「すきつな」は、好きなことや興味のあることを通じて、
+        人と人がつながり、新しい発見や交流が生まれることを目指したサイトです。
+        趣味や日常の出来事、好きな作品などを自由に紹介し、
+        共通の興味を持つ人たちとのつながりを楽しんでいただければと思います。
     </div>
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
+    <div class="operator-card-grid">
 
-            <h2 class="h4 mb-3">運営者について</h2>
-
+        <section class="operator-card">
+            <h2>運営者</h2>
             <p>
-                SatoruHとしてKindle本の執筆活動も行っています。
-                Webサイトの制作やプログラミングを学びながら、
-                すきつなの開発・運営を行っています。
+                SatoruH（Kindle本著者）<br>
+                個人で「すきつな」を運営しています。
             </p>
+        </section>
 
+        <section class="operator-card">
+            <h2>サイトの運営目的</h2>
             <p>
-                すきつなを通じて、好きなことを気軽に発信でき、
-                利用者同士が楽しく交流できる場所を目指しています。
+                好きなことを発信し、同じ趣味や興味を持つ人と
+                つながるきっかけを作ることを目的としています。
+                一人ひとりの投稿を通じて、新しい知識や価値観、
+                楽しみを発見できる場所を目指しています。
             </p>
+        </section>
 
-        </div>
-    </div>
-
-    <div class="card shadow-sm">
-        <div class="card-body">
-
-            <h2 class="h4 mb-3">お問い合わせ</h2>
-
+        <section class="operator-card">
+            <h2>運営方針</h2>
             <p>
-                サイトに関するご質問、ご意見、ご相談などがございましたら、
-                お問い合わせページよりご連絡ください。
+                誰もが安心して利用できる場所を目指し、
+                利用者同士が互いを尊重しながら交流できる
+                サイト運営を心がけています。
             </p>
+        </section>
 
-            <a href="/contact/" class="btn btn-primary">
-                お問い合わせはこちら
-            </a>
+        <section class="operator-card">
+            <h2>Kindle本の執筆</h2>
+            <p>
+                Web制作やプログラミングなどをテーマに、
+                初心者向けのKindle本も執筆しています。
+                できるだけわかりやすく、初めて学ぶ方にも
+                理解しやすい内容を目指しています。
+            </p>
+        </section>
 
-        </div>
+        <section class="operator-card">
+            <h2>お問い合わせ</h2>
+            <p>
+                サイトに関するご質問、ご意見、ご相談などは、
+                <a href="/contact/">お問い合わせページ</a>
+                からご連絡ください。
+            </p>
+        </section>
+
     </div>
 
 </div>
