@@ -958,6 +958,7 @@ def article_edit(request, article_id):
         )
 
         valid_genres = [
+            "standard",
             "swing",
             "bebop",
             "hard_bop",
