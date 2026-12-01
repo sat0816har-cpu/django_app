@@ -16,7 +16,6 @@ class Article(models.Model):
         ("bossa_nova", "ボサノヴァ"),
         ("other", "その他"),
     ]
-]
 
     CATEGORY_CHOICES = [
         ("piano", "ピアノ"),
