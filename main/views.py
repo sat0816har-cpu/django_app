@@ -939,8 +939,16 @@ def article_edit(request, article_id):
         )
 
         valid_genres = [
-            "hobby", "people", "life", "science",
-            "business", "nature", "creative", "other",
+            "swing",
+            "bebop",
+            "hard_bop",
+            "modal",
+            "free",
+            "smooth",
+            "fusion",
+            "acid",
+            "bossa_nova",
+            "other",
         ]
 
         if genre in valid_genres:
@@ -951,8 +959,17 @@ def article_edit(request, article_id):
         )
 
         valid_categories = [
-            "music", "movie", "book", "photo",
-            "travel", "cooking", "other",
+            "piano",
+            "vocal",
+            "trumpet",
+            "saxophone",
+            "guitar",
+            "bigband",
+            "winds_other",
+            "vibraphone",
+            "bass",
+            "drums",
+            "other",
         ]
 
         if category in valid_categories:
