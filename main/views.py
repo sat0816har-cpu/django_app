@@ -1968,7 +1968,11 @@ def article_ranking(request):
 
 
 
-
+def genre_ranking_index(request):
+    return redirect(
+        "genre_ranking",
+        genre_slug="standard"
+    )
 
 
 def genre_ranking(request, genre_slug):
