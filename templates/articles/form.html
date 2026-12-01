@@ -626,46 +626,52 @@
             </div>
 
             <div class="article-form-settings-card">
-            <div class="article-form-group">
-                <label class="article-form-label" for="article-genre">
-                    ジャンル
-                </label>
-                <select
-                    class="article-form-select"
-                    id="article-genre"
-                    name="genre"
-                    required
-                >
-                    <option value="hobby" {% if article.genre == "hobby" %}selected{% endif %}>趣味・エンタメ</option>
-                    <option value="people" {% if article.genre == "people" %}selected{% endif %}>人・社会</option>
-                    <option value="life" {% if article.genre == "life" %}selected{% endif %}>生活・暮らし</option>
-                    <option value="science" {% if article.genre == "science" %}selected{% endif %}>科学・技術</option>
-                    <option value="business" {% if article.genre == "business" %}selected{% endif %}>経済・ビジネス</option>
-                    <option value="nature" {% if article.genre == "nature" %}selected{% endif %}>自然・環境</option>
-                    <option value="creative" {% if article.genre == "creative" %}selected{% endif %}>創作・表現</option>
-                    <option value="other" {% if not article or article.genre == "other" %}selected{% endif %}>その他</option>
-                </select>
-            </div>
+<div class="article-form-group">
+    <label class="article-form-label" for="article-genre">
+        ジャンル
+    </label>
+    <select
+        class="article-form-select"
+        id="article-genre"
+        name="genre"
+        required
+    >
+        <option value="swing" {% if article.genre == "swing" %}selected{% endif %}>スウィング</option>
+        <option value="bebop" {% if article.genre == "bebop" %}selected{% endif %}>ビバップ</option>
+        <option value="hard_bop" {% if article.genre == "hard_bop" %}selected{% endif %}>ハード・バップ</option>
+        <option value="modal" {% if article.genre == "modal" %}selected{% endif %}>モード・ジャズ</option>
+        <option value="free" {% if article.genre == "free" %}selected{% endif %}>フリー・ジャズ</option>
+        <option value="smooth" {% if article.genre == "smooth" %}selected{% endif %}>スムース・ジャズ</option>
+        <option value="fusion" {% if article.genre == "fusion" %}selected{% endif %}>フュージョン</option>
+        <option value="acid" {% if article.genre == "acid" %}selected{% endif %}>アシッド・ジャズ</option>
+        <option value="bossa_nova" {% if article.genre == "bossa_nova" %}selected{% endif %}>ボサノヴァ</option>
+        <option value="other" {% if not article or article.genre == "other" %}selected{% endif %}>その他</option>
+    </select>
+</div>
 
-            <div class="article-form-group">
-                <label class="article-form-label" for="article-category">
-                    カテゴリー
-                </label>
-                <select
-                    class="article-form-select"
-                    id="article-category"
-                    name="category"
-                    required
-                >
-                    <option value="music" {% if article.category == "music" %}selected{% endif %}>音楽</option>
-                    <option value="movie" {% if article.category == "movie" %}selected{% endif %}>映画</option>
-                    <option value="book" {% if article.category == "book" %}selected{% endif %}>読書</option>
-                    <option value="photo" {% if article.category == "photo" %}selected{% endif %}>写真</option>
-                    <option value="travel" {% if article.category == "travel" %}selected{% endif %}>旅行</option>
-                    <option value="cooking" {% if article.category == "cooking" %}selected{% endif %}>料理</option>
-                    <option value="other" {% if not article or article.category == "other" %}selected{% endif %}>その他</option>
-                </select>
-            </div>
+<div class="article-form-group">
+    <label class="article-form-label" for="article-category">
+        カテゴリー
+    </label>
+    <select
+        class="article-form-select"
+        id="article-category"
+        name="category"
+        required
+    >
+        <option value="piano" {% if article.category == "piano" %}selected{% endif %}>ピアノ</option>
+        <option value="vocal" {% if article.category == "vocal" %}selected{% endif %}>ヴォーカル</option>
+        <option value="trumpet" {% if article.category == "trumpet" %}selected{% endif %}>トランペット</option>
+        <option value="saxophone" {% if article.category == "saxophone" %}selected{% endif %}>サキソフォン</option>
+        <option value="guitar" {% if article.category == "guitar" %}selected{% endif %}>ギター</option>
+        <option value="bigband" {% if article.category == "bigband" %}selected{% endif %}>ビッグバンド</option>
+        <option value="winds_other" {% if article.category == "winds_other" %}selected{% endif %}>管楽器・その他</option>
+        <option value="vibraphone" {% if article.category == "vibraphone" %}selected{% endif %}>ヴィブラフォン</option>
+        <option value="bass" {% if article.category == "bass" %}selected{% endif %}>ベース</option>
+        <option value="drums" {% if article.category == "drums" %}selected{% endif %}>ドラムス</option>
+        <option value="other" {% if not article or article.category == "other" %}selected{% endif %}>その他</option>
+    </select>
+</div>
 
             
 
