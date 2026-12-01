@@ -577,6 +577,7 @@ def category_list(request, category_slug):
 
 def genre_list(request, genre_slug):
     genre_names = {
+        "standard": "スタンダード",
         "swing": "スウィング",
         "bebop": "ビバップ",
         "hard_bop": "ハード・バップ",
