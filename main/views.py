@@ -826,13 +826,31 @@ def article_create(request):
         )
 
         valid_categories = [
-            "music", "movie", "book", "photo",
-            "travel", "cooking", "other",
+            "piano",
+            "vocal",
+            "trumpet",
+            "saxophone",
+            "guitar",
+            "bigband",
+            "winds_other",
+            "vibraphone",
+            "bass",
+            "drums",
+            "other",
         ]
 
         valid_genres = [
-            "hobby", "people", "life", "science",
-            "business", "nature", "creative", "other",
+            "standard",
+            "swing",
+            "bebop",
+            "hard_bop",
+            "modal",
+            "free",
+            "smooth",
+            "fusion",
+            "acid",
+            "bossa_nova",
+            "other",
         ]
 
         if category not in valid_categories:
