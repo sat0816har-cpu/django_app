@@ -5,14 +5,17 @@ from django.db import models
 
 class Article(models.Model):
     GENRE_CHOICES = [
-    ("hobby", "趣味・エンタメ"),
-    ("people", "人・社会"),
-    ("life", "生活・暮らし"),
-    ("science", "科学・技術"),
-    ("business", "経済・ビジネス"),
-    ("nature", "自然・環境"),
-    ("creative", "創作・表現"),
-    ("other", "その他"),
+        ("swing", "スウィング"),
+        ("bebop", "ビバップ"),
+        ("hard_bop", "ハード・バップ"),
+        ("modal", "モード・ジャズ"),
+        ("free", "フリー・ジャズ"),
+        ("smooth", "スムース・ジャズ"),
+        ("fusion", "フュージョン"),
+        ("acid", "アシッド・ジャズ"),
+        ("bossa_nova", "ボサノヴァ"),
+        ("other", "その他"),
+    ]
 ]
 
     CATEGORY_CHOICES = [
