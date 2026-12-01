@@ -19,12 +19,16 @@ class Article(models.Model):
 ]
 
     CATEGORY_CHOICES = [
-        ("music", "音楽"),
-        ("movie", "映画"),
-        ("book", "読書"),
-        ("photo", "写真"),
-        ("travel", "旅行"),
-        ("cooking", "料理"),
+        ("piano", "ピアノ"),
+        ("vocal", "ヴォーカル"),
+        ("trumpet", "トランペット"),
+        ("saxophone", "サキソフォン"),
+        ("guitar", "ギター"),
+        ("bigband", "ビッグバンド"),
+        ("winds_other", "管楽器・その他"),
+        ("vibraphone", "ヴィブラフォン"),
+        ("bass", "ベース"),
+        ("drums", "ドラムス"),
         ("other", "その他"),
     ]
 
