@@ -2051,7 +2051,7 @@ def category_ranking(request, category_slug):
     articles = articles.order_by(
         "-view_count",
         "-created_at"
-    )
+    )[:10]
 
     context = {
         "articles": articles,
