@@ -5,14 +5,15 @@ from django.db import models
 
 class Article(models.Model):
     GENRE_CHOICES = [
+        ("standard", "スタンダード"),
         ("swing", "スウィング"),
         ("bebop", "ビバップ"),
-        ("hard_bop", "ハード・バップ"),
-        ("modal", "モード・ジャズ"),
-        ("free", "フリー・ジャズ"),
-        ("smooth", "スムース・ジャズ"),
+        ("hard_bop", "ハードバップ"),
+        ("modal", "モード"),
+        ("free", "フリー"),
+        ("smooth", "スムース"),
         ("fusion", "フュージョン"),
-        ("acid", "アシッド・ジャズ"),
+        ("acid", "アシッド"),
         ("bossa_nova", "ボサノヴァ"),
         ("other", "その他"),
     ]
