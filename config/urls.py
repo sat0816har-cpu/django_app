@@ -35,6 +35,12 @@ urlpatterns = [
 
     
     path(
+    "ranking/genre/",
+    views.genre_ranking_index,
+    name="genre_ranking_index"
+    ),
+
+    path(
     "ranking/genre/<slug:genre_slug>/",
     views.genre_ranking,
     name="genre_ranking"
