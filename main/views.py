@@ -504,12 +504,16 @@ def article_list(request):
 
 def category_list(request, category_slug):
     category_names = {
-        "music": "音楽",
-        "movie": "映画",
-        "book": "読書",
-        "photo": "写真",
-        "travel": "旅行",
-        "cooking": "料理",
+        "piano": "ピアノ",
+        "vocal": "ヴォーカル",
+        "trumpet": "トランペット",
+        "saxophone": "サキソフォン",
+        "guitar": "ギター",
+        "bigband": "ビッグバンド",
+        "winds_other": "管楽器・その他",
+        "vibraphone": "ヴィブラフォン",
+        "bass": "ベース",
+        "drums": "ドラムス",
         "other": "その他",
     }
 
@@ -573,13 +577,15 @@ def category_list(request, category_slug):
 
 def genre_list(request, genre_slug):
     genre_names = {
-        "hobby": "趣味・エンタメ",
-        "people": "人・社会",
-        "life": "生活・暮らし",
-        "science": "科学・技術",
-        "business": "経済・ビジネス",
-        "nature": "自然・環境",
-        "creative": "創作・表現",
+        "swing": "スウィング",
+        "bebop": "ビバップ",
+        "hard_bop": "ハード・バップ",
+        "modal": "モード・ジャズ",
+        "free": "フリー・ジャズ",
+        "smooth": "スムース・ジャズ",
+        "fusion": "フュージョン",
+        "acid": "アシッド・ジャズ",
+        "bossa_nova": "ボサノヴァ",
         "other": "その他",
     }
 
