@@ -206,40 +206,31 @@
     <a href="/category/{{ category.slug }}/"
        class="menu-item">
 
-        <span class="menu-icon">
-            {% if category.slug == "music" %}
-                ♫
-            {% elif category.slug == "movie" %}
-                ▣
-            {% elif category.slug == "book" %}
-                ▤
-            {% elif category.slug == "photo" %}
-                ▧
-            {% elif category.slug == "travel" %}
-                <svg viewBox="0 0 24 24"
-                     width="24"
-                     height="24"
-                     xmlns="http://www.w3.org/2000/svg"
-                     aria-hidden="true">
-                    <path
-                        d="M21 3 14 21l-4-8-7-4 18-6Z"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"/>
-                    <path
-                        d="M10 13 21 3"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"/>
-                </svg>
-            {% elif category.slug == "cooking" %}
-                🍴
-            {% endif %}
-        </span>
+       <span class="menu-icon">
+    {% if category.slug == "piano" %}
+        🎹
+    {% elif category.slug == "vocal" %}
+        🎤
+    {% elif category.slug == "trumpet" %}
+        🎺
+    {% elif category.slug == "saxophone" %}
+        🎷
+    {% elif category.slug == "guitar" %}
+        🎸
+    {% elif category.slug == "bigband" %}
+        🎼
+    {% elif category.slug == "winds_other" %}
+        🎶
+    {% elif category.slug == "vibraphone" %}
+        🎵
+    {% elif category.slug == "bass" %}
+        🎸
+    {% elif category.slug == "drums" %}
+        🥁
+    {% elif category.slug == "other" %}
+        ♬
+    {% endif %}
+</span>
 
      <span class="category-label">
     {% if category.slug == "other" %}
