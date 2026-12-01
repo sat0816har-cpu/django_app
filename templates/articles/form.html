@@ -636,6 +636,7 @@
         name="genre"
         required
     >
+        <option value="standard" {% if article.genre == "standard" %}selected{% endif %}>スタンダード</option>
         <option value="swing" {% if article.genre == "swing" %}selected{% endif %}>スウィング</option>
         <option value="bebop" {% if article.genre == "bebop" %}selected{% endif %}>ビバップ</option>
         <option value="hard_bop" {% if article.genre == "hard_bop" %}selected{% endif %}>ハード・バップ</option>
