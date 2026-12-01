@@ -2009,7 +2009,7 @@ def genre_ranking(request, genre_slug):
 def category_ranking(request, category_slug):
     sub_categories = {
         "piano": ["ソロ", "デュオ", "トリオ", "その他"],
-        "vocal": ["男性", "女性", "その他"],
+        "vocal": ["男性", "女性", "デュエット", "グループ", "その他"],
         "trumpet": ["その他"],
         "saxophone": ["ソプラノ", "アルト", "テナー", "バリトン", "その他"],
         "guitar": ["その他"],
