@@ -2339,3 +2339,8 @@ article {
         display: none !important;
     }
 }
+
+
+.menu-icon {
+    filter: grayscale(100%);
+}
