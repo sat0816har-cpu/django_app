@@ -87,6 +87,12 @@ urlpatterns = [
     ),
 
     path(
+        "artists/search/",
+        views.artist_search,
+        name="artist_search"
+    ),
+
+    path(
         "articles/upload-body-image/",
         views.article_body_image_upload,
         name="article_body_image_upload"
