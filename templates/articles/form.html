@@ -698,6 +698,43 @@
             </div>
 
 
+            <!-- 関連アーティスト -->
+<div class="article-form-group">
+    <label for="artist-search">関連アーティスト</label>
+
+    <input
+        type="text"
+        id="artist-search"
+        placeholder="アーティスト名を入力して検索"
+        autocomplete="off"
+    >
+
+    <div id="artist-search-results"></div>
+
+    <div id="selected-artists">
+        {% if article %}
+            {% for artist in article.artists.all %}
+                <div
+                    class="selected-artist"
+                    data-artist-id="{{ artist.id }}"
+                    data-artist-name="{{ artist.name }}"
+                >
+                    <span>{{ artist.name }}</span>
+                    <button type="button" class="remove-artist">×</button>
+                    <input
+                        type="hidden"
+                        name="artists"
+                        value="{{ artist.id }}"
+                    >
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div id="artist-create-area"></div>
+</div>
+
+
             <div class="article-form-section">
 
                 <h3 class="article-form-section-title">アイキャッチ画像</h3>
