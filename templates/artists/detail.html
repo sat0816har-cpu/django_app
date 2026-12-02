@@ -1,5 +1,6 @@
 
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ artist.name }}の記事一覧｜すきつな{% endblock %}
 
@@ -23,23 +24,82 @@
 
             {% for article in articles %}
 
-                <article class="article-card">
+                <article class="post-card">
 
-                    <h2>
-                        <a href="/articles/{{ article.id }}/">
-                            {{ article.title }}
-                        </a>
-                    </h2>
+                    <a href="/articles/{{ article.id }}/"
+                       class="post-card-link">
 
-                    <p>
-                        {{ article.content|striptags|truncatechars:120 }}
-                    </p>
+                        {% if article.image %}
+                            <img
+                                class="post-image"
+                                src="{{ article.image.url }}"
+                                alt="{{ article.title }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                class="post-image"
+                                src="{% static 'images/default_article.jpg' %}"
+                                alt="記事のイメージ画像"
+                                loading="lazy"
+                            >
+                        {% endif %}
 
-                    <div>
-                        投稿者：
-                        <a href="/users/{{ article.author.username }}/">
-                            {{ article.author.username }}
-                        </a>
+                        <div class="post-card-body">
+
+                            <h3 class="post-card-title">
+                                {{ article.title }}
+                            </h3>
+
+                            <div class="post-card-meta">
+
+                                <span class="post-genre">
+                                    {{ article.get_genre_display }}
+                                </span>
+
+                                <span class="post-category">
+                                    {{ article.get_category_display }}
+                                </span>
+
+                                {% if article.sub_category %}
+                                    <span class="post-subcategory">
+                                        {{ article.sub_category }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <p class="post-author">
+                                {{ article.author.username }}
+                            </p>
+
+                            <p class="post-date">
+                                {{ article.created_at|date:"Y年n月j日" }}
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                    <div class="post-card-likes">
+
+                        <input
+                            type="hidden"
+                            class="csrf-token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <button
+                            type="button"
+                            class="like-button"
+                            data-like-url="{% url 'article_like' article.id %}"
+                            aria-label="この記事にいいね"
+                        >
+                            <span class="like-heart">♡</span>
+                            <span class="like-label">いいね</span>
+                            <span class="like-count">{{ article.like_count }}</span>
+                        </button>
+
                     </div>
 
                 </article>
