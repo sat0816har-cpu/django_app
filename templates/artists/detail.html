@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ artist.name }}の記事一覧｜すきつな{% endblock %}
+
+{% block meta_description %}
+{{ artist.name }}に関連するジャズの記事一覧です。すきつなでジャズの魅力を共有しましょう。
+{% endblock %}
+
+{% block content %}
+
+<div class="artist-page">
+
+    <h1>🎷 {{ artist.name }}</h1>
+
+    <p>
+        {{ artist.name }}に関連する記事
+    </p>
+
+    {% if articles %}
+
+        <div class="article-list">
+
+            {% for article in articles %}
+
+                <article class="article-card">
+
+                    <h2>
+                        <a href="/articles/{{ article.id }}/">
+                            {{ article.title }}
+                        </a>
+                    </h2>
+
+                    <p>
+                        {{ article.content|striptags|truncatechars:120 }}
+                    </p>
+
+                    <div>
+                        投稿者：
+                        <a href="/users/{{ article.author.username }}/">
+                            {{ article.author.username }}
+                        </a>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>
+            このアーティストに関連する記事はまだありません。
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
