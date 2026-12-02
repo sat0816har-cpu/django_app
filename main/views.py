@@ -945,6 +945,13 @@ def article_create(request):
                 }
             )
 
+
+            artist_ids = request.POST.getlist("artists")
+
+        article.artists.set(
+            Artist.objects.filter(id__in=artist_ids)
+        )
+
         if article.is_published:
             return redirect("my_articles")
 
