@@ -425,6 +425,88 @@
     }
 }
 
+
+/* アーティスト検索 */
+#artist-search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#artist-search-results {
+    margin-top: 6px;
+    position: relative;
+    z-index: 10;
+}
+
+.artist-search-item {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.artist-search-item:last-child {
+    border-bottom: 1px solid #ddd;
+}
+
+.artist-search-item:hover {
+    background: #f0f5ff;
+}
+
+#selected-artists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.selected-artist {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: #eaf2ff;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.remove-artist {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.remove-artist:hover {
+    color: #d33;
+}
+
+#artist-create-area {
+    margin-top: 8px;
+}
+
+.artist-create-button {
+    padding: 8px 12px;
+    border: 1px solid #4779c7;
+    border-radius: 6px;
+    background: #fff;
+    color: #3568b5;
+    cursor: pointer;
+    font-size: 14px;
+}
+
 </style>
 
 <div class="article-form-container">
