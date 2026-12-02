@@ -58,6 +58,12 @@ class Article(models.Model):
         default=""
     )
 
+    artists = models.ManyToManyField(
+        "Artist",
+        blank=True,
+        related_name="articles"
+    )
+
     image = models.ImageField(
         upload_to="articles/",
         blank=True,
