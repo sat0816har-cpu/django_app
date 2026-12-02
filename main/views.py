@@ -962,7 +962,31 @@ def article_create(request):
     )
 
 
+def artist_detail(request, artist_id):
 
+    artist = get_object_or_404(
+        Artist,
+        id=artist_id
+    )
+
+    articles = Article.objects.filter(
+        artists=artist,
+        is_published=True,
+        author__is_active=True
+    ).select_related(
+        "author"
+    ).order_by(
+        "-created_at"
+    )
+
+    return render(
+        request,
+        "artists/detail.html",
+        {
+            "artist": artist,
+            "articles": articles,
+        }
+    )
 
 
 @login_required
