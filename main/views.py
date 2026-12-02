@@ -945,8 +945,7 @@ def article_create(request):
                 }
             )
 
-
-            artist_ids = request.POST.getlist("artists")
+        artist_ids = request.POST.getlist("artists")
 
         article.artists.set(
             Artist.objects.filter(id__in=artist_ids)
