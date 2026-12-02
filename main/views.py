@@ -28,6 +28,7 @@ from django.template.loader import get_template
 
 from .models import (
     Article,
+    Artist,
     ArticleLike,
     ArticleView,
     Profile,
