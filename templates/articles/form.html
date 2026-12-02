@@ -1347,4 +1347,167 @@ const quill = new Quill(editorElement, {
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("artist-search");
+    const resultsArea = document.getElementById("artist-search-results");
+    const selectedArea = document.getElementById("selected-artists");
+    const createArea = document.getElementById("artist-create-area");
+
+    const searchUrl = "{% url 'artist_search' %}";
+    const createUrl = "{% url 'artist_create' %}";
+
+    if (!searchInput || !resultsArea || !selectedArea || !createArea) {
+        return;
+    }
+
+    function isSelected(id) {
+        return Array.from(
+            selectedArea.querySelectorAll(".selected-artist")
+        ).some(item => item.dataset.artistId === String(id));
+    }
+
+    function addArtist(artist) {
+        if (isSelected(artist.id)) {
+            return;
+        }
+
+        const tag = document.createElement("div");
+        tag.className = "selected-artist";
+        tag.dataset.artistId = artist.id;
+        tag.dataset.artistName = artist.name;
+
+        const name = document.createElement("span");
+        name.textContent = artist.name;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-artist";
+        removeButton.textContent = "×";
+
+        removeButton.addEventListener("click", function () {
+            tag.remove();
+        });
+
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = "artists";
+        hiddenInput.value = artist.id;
+
+        tag.appendChild(name);
+        tag.appendChild(removeButton);
+        tag.appendChild(hiddenInput);
+
+        selectedArea.appendChild(tag);
+    }
+
+    // 編集画面に最初から表示されているタグにも削除機能を設定
+    selectedArea.querySelectorAll(".selected-artist").forEach(tag => {
+        const removeButton = tag.querySelector(".remove-artist");
+
+        if (removeButton) {
+            removeButton.addEventListener("click", function () {
+                tag.remove();
+            });
+        }
+    });
+
+    async function searchArtists(query) {
+        resultsArea.replaceChildren();
+        createArea.replaceChildren();
+
+        if (!query) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `${searchUrl}?q=${encodeURIComponent(query)}`
+            );
+
+            if (!response.ok) {
+                throw new Error("検索に失敗しました。");
+            }
+
+            const data = await response.json();
+
+            data.artists.forEach(artist => {
+                if (isSelected(artist.id)) {
+                    return;
+                }
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "artist-search-item";
+                button.textContent = artist.name;
+
+                button.addEventListener("click", function () {
+                    addArtist(artist);
+                    resultsArea.replaceChildren();
+                    createArea.replaceChildren();
+                    searchInput.value = "";
+                });
+
+                resultsArea.appendChild(button);
+            });
+
+            const exactMatch = data.artists.some(
+                artist => artist.name.toLowerCase() === query.toLowerCase()
+            );
+
+            if (!exactMatch) {
+                const createButton = document.createElement("button");
+                createButton.type = "button";
+                createButton.className = "artist-create-button";
+                createButton.textContent = `「${query}」を新規登録`;
+
+                createButton.addEventListener("click", async function () {
+                    const csrfToken = document.querySelector(
+                        "[name=csrfmiddlewaretoken]"
+                    ).value;
+
+                    const formData = new FormData();
+                    formData.append("name", query);
+
+                    try {
+                        const response = await fetch(createUrl, {
+                            method: "POST",
+                            headers: {
+                                "X-CSRFToken": csrfToken
+                            },
+                            body: formData
+                        });
+
+                        const result = await response.json();
+
+                        if (!response.ok) {
+                            alert(result.error || "登録できませんでした。");
+                            return;
+                        }
+
+                        addArtist(result);
+                        resultsArea.replaceChildren();
+                        createArea.replaceChildren();
+                        searchInput.value = "";
+
+                    } catch (error) {
+                        alert("アーティストの登録に失敗しました。");
+                    }
+                });
+
+                createArea.appendChild(createButton);
+            }
+
+        } catch (error) {
+            resultsArea.textContent = "検索に失敗しました。";
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        searchArtists(searchInput.value.trim());
+    });
+});
+</script>
+
+
 {% endblock %}
