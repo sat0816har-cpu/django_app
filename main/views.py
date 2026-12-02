@@ -1094,6 +1094,12 @@ def article_edit(request, article_id):
                 }
             )
 
+            artist_ids = request.POST.getlist("artists")
+
+        article.artists.set(
+            Artist.objects.filter(id__in=artist_ids)
+        )
+
         if article.is_published:
             return redirect(
                 f"/articles/{article.id}/"
