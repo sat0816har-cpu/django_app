@@ -554,7 +554,7 @@
     {% for artist in article.artists.all %}
         <a class="article-detail-tag"
            href="{% url 'artist_detail' artist.id %}">
-            🎷 {{ artist.name }}
+             {{ artist.name }}
         </a>
     {% endfor %}
 
