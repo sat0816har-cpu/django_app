@@ -800,6 +800,33 @@ def artist_search(request):
 
 
 @login_required
+@require_POST
+def artist_create(request):
+
+    name = request.POST.get("name", "").strip()
+
+    if not name:
+        return JsonResponse({
+            "error": "アーティスト名を入力してください。"
+        }, status=400)
+
+    if len(name) > 100:
+        return JsonResponse({
+            "error": "アーティスト名は100文字以内で入力してください。"
+        }, status=400)
+
+    artist, created = Artist.objects.get_or_create(
+        name=name
+    )
+
+    return JsonResponse({
+        "id": artist.id,
+        "name": artist.name,
+        "created": created,
+    })
+
+
+@login_required
 def article_create(request):
 
     if request.method == "POST":
