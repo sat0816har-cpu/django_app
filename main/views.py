@@ -802,17 +802,13 @@ def artist_search(request):
     })
 
 
+
 @login_required
 @require_POST
 def artist_create(request):
-
     name = request.POST.get("name", "").strip()
-    english_name = request.POST.get(
-        "english_name", ""
-    ).strip()
-    aliases = request.POST.get(
-        "aliases", ""
-    ).strip()
+    english_name = request.POST.get("english_name", "").strip()
+    aliases = request.POST.get("aliases", "").strip()
 
     if not name:
         return JsonResponse({
@@ -829,36 +825,95 @@ def artist_create(request):
             "error": "別名は2000文字以内で入力してください。"
         }, status=400)
 
-    search_names = [name]
+    def normalize(value):
+        return " ".join(value.split()).casefold()
+
+    input_names = [name]
 
     if english_name:
-        search_names.append(english_name)
+        input_names.append(english_name)
 
     if aliases:
-        search_names.extend(
+        input_names.extend(
             alias.strip()
             for alias in aliases.split(",")
             if alias.strip()
         )
 
-    for search_name in search_names:
-        existing = Artist.objects.filter(
-            Q(name__iexact=search_name)
-            | Q(english_name__iexact=search_name)
-        ).first()
+    input_names = list(dict.fromkeys(
+        normalize(value) for value in input_names if value
+    ))
 
-        if not existing:
-            existing = Artist.objects.filter(
-                aliases__icontains=search_name
-            ).first()
+    artists = Artist.objects.all()
 
-        if existing:
-            return JsonResponse({
-                "id": existing.id,
-                "name": existing.name,
-                "english_name": existing.english_name,
-                "created": False,
-            })
+    existing = None
+
+    for artist in artists:
+        registered_names = [
+            artist.name,
+            artist.english_name,
+        ]
+
+        if artist.aliases:
+            registered_names.extend(
+                alias.strip()
+                for alias in artist.aliases.split(",")
+                if alias.strip()
+            )
+
+        registered_names = {
+            normalize(value)
+            for value in registered_names
+            if value
+        }
+
+        if registered_names.intersection(input_names):
+            existing = artist
+            break
+
+    if existing:
+        changed = []
+
+        if english_name and not existing.english_name:
+            existing.english_name = english_name
+            changed.append("english_name")
+
+        current_aliases = [
+            alias.strip()
+            for alias in existing.aliases.split(",")
+            if alias.strip()
+        ] if existing.aliases else []
+
+        known_names = {
+            normalize(existing.name),
+            normalize(existing.english_name),
+            *[normalize(alias) for alias in current_aliases],
+        }
+
+        for value in [name, english_name] + (
+            aliases.split(",") if aliases else []
+        ):
+            value = value.strip()
+
+            if value and normalize(value) not in known_names:
+                current_aliases.append(value)
+                known_names.add(normalize(value))
+
+        new_aliases = ", ".join(current_aliases)
+
+        if new_aliases != existing.aliases:
+            existing.aliases = new_aliases
+            changed.append("aliases")
+
+        if changed:
+            existing.save(update_fields=changed)
+
+        return JsonResponse({
+            "id": existing.id,
+            "name": existing.name,
+            "english_name": existing.english_name,
+            "created": False,
+        })
 
     artist = Artist.objects.create(
         name=name,
@@ -872,6 +927,8 @@ def artist_create(request):
         "english_name": artist.english_name,
         "created": True,
     })
+
+
 
 @login_required
 def article_create(request):
