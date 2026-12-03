@@ -792,6 +792,7 @@ def artist_search(request):
             "id": artist.id,
             "name": artist.name,
             "english_name": artist.english_name,
+            "aliases": artist.aliases,
         }
         for artist in artists
     ]
