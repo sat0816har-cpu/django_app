@@ -1448,18 +1448,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 resultsArea.appendChild(button);
             });
 
-            const exactMatch = data.artists.some(artist => {
-                const names = [
-                    artist.name,
-                    artist.english_name,
-                    ...(artist.aliases || "").split(",").map(a => a.trim())
-                ];
-
-                return names.some(
-                    name => name.toLowerCase() === query.toLowerCase()
-                );
-            });
-
+            const exactMatch = data.artists.some(
+                artist => artist.name.toLowerCase() === query.toLowerCase()
+            );
 
 if (!exactMatch) {
     const createButton = document.createElement("button");
