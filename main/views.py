@@ -803,6 +803,10 @@ def artist_search(request):
 
 
 
+
+from django.db import transaction
+
+
 @login_required
 @require_POST
 def artist_create(request):
@@ -828,10 +832,7 @@ def artist_create(request):
     def normalize(value):
         return " ".join(value.split()).casefold()
 
-    input_names = [name]
-
-    if english_name:
-        input_names.append(english_name)
+    input_names = [name, english_name]
 
     if aliases:
         input_names.extend(
@@ -840,93 +841,130 @@ def artist_create(request):
             if alias.strip()
         )
 
-    input_names = list(dict.fromkeys(
-        normalize(value) for value in input_names if value
-    ))
+    input_names = {
+        normalize(value)
+        for value in input_names
+        if value
+    }
 
-    artists = Artist.objects.all()
+    with transaction.atomic():
+        all_artists = list(
+            Artist.objects.select_for_update().order_by("id")
+        )
 
-    existing = None
+        matches = []
 
-    for artist in artists:
-        registered_names = [
-            artist.name,
-            artist.english_name,
-        ]
+        for artist in all_artists:
+            registered_names = [
+                artist.name,
+                artist.english_name,
+            ]
 
-        if artist.aliases:
-            registered_names.extend(
-                alias.strip()
-                for alias in artist.aliases.split(",")
-                if alias.strip()
+            if artist.aliases:
+                registered_names.extend(
+                    alias.strip()
+                    for alias in artist.aliases.split(",")
+                    if alias.strip()
+                )
+
+            registered_names = {
+                normalize(value)
+                for value in registered_names
+                if value
+            }
+
+            if registered_names.intersection(input_names):
+                matches.append(artist)
+
+        if matches:
+            # 入力された名前と一致する登録を優先して残す
+            keep = next(
+                (
+                    artist for artist in matches
+                    if normalize(artist.name) == normalize(name)
+                ),
+                matches[0],
             )
 
-        registered_names = {
-            normalize(value)
-            for value in registered_names
-            if value
-        }
+            all_aliases = []
 
-        if registered_names.intersection(input_names):
-            existing = artist
-            break
+            for artist in matches:
+                all_aliases.append(artist.name)
+                all_aliases.append(artist.english_name)
 
-    if existing:
-        changed = []
+                if artist.aliases:
+                    all_aliases.extend(
+                        alias.strip()
+                        for alias in artist.aliases.split(",")
+                        if alias.strip()
+                    )
 
-        if english_name and not existing.english_name:
-            existing.english_name = english_name
-            changed.append("english_name")
+            all_aliases.extend([name, english_name])
 
-        current_aliases = [
-            alias.strip()
-            for alias in existing.aliases.split(",")
-            if alias.strip()
-        ] if existing.aliases else []
+            if aliases:
+                all_aliases.extend(
+                    alias.strip()
+                    for alias in aliases.split(",")
+                    if alias.strip()
+                )
 
-        known_names = {
-            normalize(existing.name),
-            normalize(existing.english_name),
-            *[normalize(alias) for alias in current_aliases],
-        }
+            # 既存の英語名が空欄の場合だけ入力値を設定
+            if not keep.english_name and english_name:
+                keep.english_name = english_name
 
-        for value in [name, english_name] + (
-            aliases.split(",") if aliases else []
-        ):
-            value = value.strip()
+            known_names = {
+                normalize(keep.name),
+                normalize(keep.english_name),
+            }
 
-            if value and normalize(value) not in known_names:
-                current_aliases.append(value)
-                known_names.add(normalize(value))
+            merged_aliases = []
 
-        new_aliases = ", ".join(current_aliases)
+            for alias in all_aliases:
+                if not alias:
+                    continue
 
-        if new_aliases != existing.aliases:
-            existing.aliases = new_aliases
-            changed.append("aliases")
+                key = normalize(alias)
 
-        if changed:
-            existing.save(update_fields=changed)
+                if key not in known_names:
+                    merged_aliases.append(alias)
+                    known_names.add(key)
+
+            keep.aliases = ", ".join(merged_aliases)
+
+            # 重複登録の記事を引き継いでから削除
+            for duplicate in matches:
+                if duplicate.pk == keep.pk:
+                    continue
+
+                keep.articles.add(*duplicate.articles.all())
+                duplicate.delete()
+
+            keep.save(update_fields=[
+                "english_name",
+                "aliases",
+            ])
+
+            return JsonResponse({
+                "id": keep.id,
+                "name": keep.name,
+                "english_name": keep.english_name,
+                "created": False,
+                "merged": len(matches) - 1,
+            })
+
+        artist = Artist.objects.create(
+            name=name,
+            english_name=english_name,
+            aliases=aliases,
+        )
 
         return JsonResponse({
-            "id": existing.id,
-            "name": existing.name,
-            "english_name": existing.english_name,
-            "created": False,
+            "id": artist.id,
+            "name": artist.name,
+            "english_name": artist.english_name,
+            "created": True,
+            "merged": 0,
         })
-
-    artist = Artist.objects.create(
-        name=name,
-        english_name=english_name,
-        aliases=aliases,
-    )
-
-    return JsonResponse({
-        "id": artist.id,
-        "name": artist.name,
-        "english_name": artist.english_name,
-        "created": True,
-    })
 
 
 
