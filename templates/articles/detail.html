@@ -552,10 +552,19 @@
 <div class="article-detail-meta">
 
     {% for artist in article.artists.all %}
+
         <a class="article-detail-tag"
            href="{% url 'artist_detail' artist.id %}">
-             {{ artist.name }}
+            {{ artist.name }}
         </a>
+
+        {% if artist.english_name %}
+            <a class="article-detail-tag"
+               href="{% url 'artist_detail' artist.id %}">
+                {{ artist.english_name }}
+            </a>
+        {% endif %}
+
     {% endfor %}
 
 </div>
