@@ -12,11 +12,18 @@
 
 <div class="artist-page">
 
-    <h1>{{ artist.name }}</h1>
+<h1>
+    {{ artist.name }}
+    {% if artist.english_name %}
+        <span class="artist-english-name">
+            （{{ artist.english_name }}）
+        </span>
+    {% endif %}
+</h1>
 
-    <p>
-        {{ artist.name }}に関連する記事
-    </p>
+<p>
+    {{ artist.name }}に関連する記事
+</p>
 
     {% if articles %}
 
