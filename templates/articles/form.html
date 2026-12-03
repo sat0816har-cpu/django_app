@@ -1368,9 +1368,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function addArtist(artist) {
-        if (isSelected(artist.id)) {
-            return;
-        }
+        if (isSelected(artist.id)) return;
 
         const tag = document.createElement("div");
         tag.className = "selected-artist";
@@ -1378,7 +1376,9 @@ document.addEventListener("DOMContentLoaded", function () {
         tag.dataset.artistName = artist.name;
 
         const name = document.createElement("span");
-        name.textContent = artist.name;
+        name.textContent = artist.english_name
+            ? `${artist.name}（${artist.english_name}）`
+            : artist.name;
 
         const removeButton = document.createElement("button");
         removeButton.type = "button";
@@ -1397,11 +1397,9 @@ document.addEventListener("DOMContentLoaded", function () {
         tag.appendChild(name);
         tag.appendChild(removeButton);
         tag.appendChild(hiddenInput);
-
         selectedArea.appendChild(tag);
     }
 
-    // 編集画面に最初から表示されているタグにも削除機能を設定
     selectedArea.querySelectorAll(".selected-artist").forEach(tag => {
         const removeButton = tag.querySelector(".remove-artist");
 
@@ -1416,9 +1414,7 @@ document.addEventListener("DOMContentLoaded", function () {
         resultsArea.replaceChildren();
         createArea.replaceChildren();
 
-        if (!query) {
-            return;
-        }
+        if (!query) return;
 
         try {
             const response = await fetch(
@@ -1432,14 +1428,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = await response.json();
 
             data.artists.forEach(artist => {
-                if (isSelected(artist.id)) {
-                    return;
-                }
+                if (isSelected(artist.id)) return;
 
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = "artist-search-item";
-                button.textContent = artist.name;
+
+                button.textContent = artist.english_name
+                    ? `${artist.name}（${artist.english_name}）`
+                    : artist.name;
 
                 button.addEventListener("click", function () {
                     addArtist(artist);
@@ -1451,9 +1448,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 resultsArea.appendChild(button);
             });
 
-            const exactMatch = data.artists.some(
-                artist => artist.name.toLowerCase() === query.toLowerCase()
-            );
+            const exactMatch = data.artists.some(artist => {
+                const names = [
+                    artist.name,
+                    artist.english_name,
+                    ...(artist.aliases || "").split(",").map(a => a.trim())
+                ];
+
+                return names.some(
+                    name => name.toLowerCase() === query.toLowerCase()
+                );
+            });
 
             if (!exactMatch) {
                 const createButton = document.createElement("button");
@@ -1461,38 +1466,73 @@ document.addEventListener("DOMContentLoaded", function () {
                 createButton.className = "artist-create-button";
                 createButton.textContent = `「${query}」を新規登録`;
 
-                createButton.addEventListener("click", async function () {
-                    const csrfToken = document.querySelector(
-                        "[name=csrfmiddlewaretoken]"
-                    ).value;
+                createButton.addEventListener("click", function () {
+                    createArea.replaceChildren();
 
-                    const formData = new FormData();
-                    formData.append("name", query);
+                    const heading = document.createElement("p");
+                    heading.textContent = "アーティスト情報を登録";
 
-                    try {
-                        const response = await fetch(createUrl, {
-                            method: "POST",
-                            headers: {
-                                "X-CSRFToken": csrfToken
-                            },
-                            body: formData
-                        });
+                    const nameInput = document.createElement("input");
+                    nameInput.type = "text";
+                    nameInput.maxLength = 100;
+                    nameInput.placeholder = "アーティスト名（日本語名など）";
+                    nameInput.value = query;
 
-                        const result = await response.json();
+                    const englishInput = document.createElement("input");
+                    englishInput.type = "text";
+                    englishInput.maxLength = 100;
+                    englishInput.placeholder = "英語名（例：Miles Davis）";
 
-                        if (!response.ok) {
-                            alert(result.error || "登録できませんでした。");
-                            return;
+                    const aliasesInput = document.createElement("input");
+                    aliasesInput.type = "text";
+                    aliasesInput.maxLength = 2000;
+                    aliasesInput.placeholder = "別名（カンマ区切り）";
+
+                    const saveButton = document.createElement("button");
+                    saveButton.type = "button";
+                    saveButton.textContent = "登録する";
+
+                    saveButton.addEventListener("click", async function () {
+                        const csrfToken = document.querySelector(
+                            "[name=csrfmiddlewaretoken]"
+                        ).value;
+
+                        const formData = new FormData();
+                        formData.append("name", nameInput.value.trim());
+                        formData.append("english_name", englishInput.value.trim());
+                        formData.append("aliases", aliasesInput.value.trim());
+
+                        try {
+                            const response = await fetch(createUrl, {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRFToken": csrfToken
+                                },
+                                body: formData
+                            });
+
+                            const result = await response.json();
+
+                            if (!response.ok) {
+                                alert(result.error || "登録できませんでした。");
+                                return;
+                            }
+
+                            addArtist(result);
+                            resultsArea.replaceChildren();
+                            createArea.replaceChildren();
+                            searchInput.value = "";
+
+                        } catch (error) {
+                            alert("アーティストの登録に失敗しました。");
                         }
+                    });
 
-                        addArtist(result);
-                        resultsArea.replaceChildren();
-                        createArea.replaceChildren();
-                        searchInput.value = "";
-
-                    } catch (error) {
-                        alert("アーティストの登録に失敗しました。");
-                    }
+                    createArea.appendChild(heading);
+                    createArea.appendChild(nameInput);
+                    createArea.appendChild(englishInput);
+                    createArea.appendChild(aliasesInput);
+                    createArea.appendChild(saveButton);
                 });
 
                 createArea.appendChild(createButton);
