@@ -95,11 +95,23 @@ class Article(models.Model):
     def __str__(self):
         return self.title
 
+
 class Artist(models.Model):
 
     name = models.CharField(
         max_length=100,
         unique=True
+    )
+
+    english_name = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+
+    aliases = models.TextField(
+        blank=True,
+        default=""
     )
 
     created_at = models.DateTimeField(
@@ -108,6 +120,7 @@ class Artist(models.Model):
 
     def __str__(self):
         return self.name
+
 
 
 class ArticleLike(models.Model):
