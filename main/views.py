@@ -779,18 +779,19 @@ def artist_search(request):
     query = request.GET.get("q", "").strip()
 
     if not query:
-        return JsonResponse({
-            "artists": []
-        })
+        return JsonResponse({"artists": []})
 
     artists = Artist.objects.filter(
-        name__icontains=query
-    ).order_by("name")[:10]
+        Q(name__icontains=query)
+        | Q(english_name__icontains=query)
+        | Q(aliases__icontains=query)
+    ).order_by("name").distinct()[:10]
 
     results = [
         {
             "id": artist.id,
             "name": artist.name,
+            "english_name": artist.english_name,
         }
         for artist in artists
     ]
@@ -805,27 +806,71 @@ def artist_search(request):
 def artist_create(request):
 
     name = request.POST.get("name", "").strip()
+    english_name = request.POST.get(
+        "english_name", ""
+    ).strip()
+    aliases = request.POST.get(
+        "aliases", ""
+    ).strip()
 
     if not name:
         return JsonResponse({
             "error": "アーティスト名を入力してください。"
         }, status=400)
 
-    if len(name) > 100:
+    if len(name) > 100 or len(english_name) > 100:
         return JsonResponse({
-            "error": "アーティスト名は100文字以内で入力してください。"
+            "error": "アーティスト名と英語名は100文字以内で入力してください。"
         }, status=400)
 
-    artist, created = Artist.objects.get_or_create(
-        name=name
+    if len(aliases) > 2000:
+        return JsonResponse({
+            "error": "別名は2000文字以内で入力してください。"
+        }, status=400)
+
+    search_names = [name]
+
+    if english_name:
+        search_names.append(english_name)
+
+    if aliases:
+        search_names.extend(
+            alias.strip()
+            for alias in aliases.split(",")
+            if alias.strip()
+        )
+
+    for search_name in search_names:
+        existing = Artist.objects.filter(
+            Q(name__iexact=search_name)
+            | Q(english_name__iexact=search_name)
+        ).first()
+
+        if not existing:
+            existing = Artist.objects.filter(
+                aliases__icontains=search_name
+            ).first()
+
+        if existing:
+            return JsonResponse({
+                "id": existing.id,
+                "name": existing.name,
+                "english_name": existing.english_name,
+                "created": False,
+            })
+
+    artist = Artist.objects.create(
+        name=name,
+        english_name=english_name,
+        aliases=aliases,
     )
 
     return JsonResponse({
         "id": artist.id,
         "name": artist.name,
-        "created": created,
+        "english_name": artist.english_name,
+        "created": True,
     })
-
 
 @login_required
 def article_create(request):
