@@ -772,27 +772,23 @@ def article_detail(request, article_id):
     
 
 
+
 @login_required
 @require_http_methods(["GET"])
 def artist_search(request):
-
     query = request.GET.get("q", "").strip()
 
     if not query:
         return JsonResponse({"artists": []})
 
     artists = Artist.objects.filter(
-        Q(name__icontains=query)
-        | Q(english_name__icontains=query)
-        | Q(aliases__icontains=query)
-    ).order_by("name").distinct()[:10]
+        name__icontains=query
+    ).order_by("name")[:10]
 
     results = [
         {
             "id": artist.id,
             "name": artist.name,
-            "english_name": artist.english_name,
-            "aliases": artist.aliases,
         }
         for artist in artists
     ]
