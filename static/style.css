@@ -2357,3 +2357,21 @@ article {
 .menu-icon {
     filter: grayscale(100%);
 }
+
+/* スマートフォン用：JAZZ ALBUM COLLECTION */
+@media (max-width: 600px) {
+    .user-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .user-menu .album-collection-link {
+        order: 10;
+        flex-basis: 100%;
+        justify-content: center;
+        margin-top: 4px;
+    }
+}
