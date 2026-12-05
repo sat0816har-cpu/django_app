@@ -76,7 +76,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 12px;
     font-size: 15px;
     white-space: nowrap;
@@ -98,6 +98,19 @@ body {
     white-space: nowrap;
 }
 
+/* JAZZ ALBUM COLLECTION */
+.user-menu .album-collection-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    background-color: #eef6ff;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
 
 /* サイドメニューと本文 */
 .page-layout {
