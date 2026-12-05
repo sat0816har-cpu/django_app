@@ -2375,3 +2375,10 @@ article {
         margin-top: 4px;
     }
 }
+
+/* スマートフォンではアルバムリンクを非表示 */
+@media (max-width: 600px) {
+    .user-menu .album-collection-link {
+        display: none;
+    }
+}
